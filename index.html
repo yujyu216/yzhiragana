@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:"Kosugi Maru",sans-serif;background:#FFF9C4;min-height:100vh;overflow-x:hidden;}
-.page{display:none;min-height:100vh;flex-direction:column;align-items:center;background:#FFF9C4;position:relative;z-index:1;}
+body{font-family:"Kosugi Maru",sans-serif;background:#FFF9C4;min-height:100dvh;overflow-x:hidden;}
+.page{display:none;min-height:100dvh;flex-direction:column;align-items:center;background:#FFF9C4;position:relative;z-index:1;}
 .page.on{display:flex;}
 /* stars */
 #stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
@@ -76,6 +76,18 @@ body{font-family:"Kosugi Maru",sans-serif;background:#FFF9C4;min-height:100vh;ov
 .done-mascot{width:190px;object-fit:contain;animation:float 3s ease-in-out infinite;}
 .done-title{font-size:30px;color:#5D4037;text-align:center;line-height:1.6;}
 </style>
+
+<style>
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.page{width:100%;max-width:480px;margin:0 auto;padding-left:12px;padding-right:12px;box-sizing:border-box}
+.card{max-width:100%!important;width:100%}
+.grid46{max-width:100%;width:100%}
+img{max-width:100%}
+.hdr{width:100%}
+.back{min-width:48px;min-height:48px;font-size:20px}
+.btn-reset{min-height:48px;padding:12px 28px;font-size:17px;margin:16px auto}
+#pg-home .btn-reset{display:block}
+</style>
 </head>
 <body>
 
@@ -87,6 +99,7 @@ body{font-family:"Kosugi Maru",sans-serif;background:#FFF9C4;min-height:100vh;ov
   <div class="home-title"><span>ひらがなを</span><br>おぼえよう</div>
   <button class="btn btn-orange" id="btnStart">▶ はじめる</button>
   <button class="btn btn-blue" id="btnList">⭐ おぼえたひらがなをみる</button>
+  <button class="btn-reset" id="btnResetHome">🔄 リセットする</button>
 </div>
 
 <!-- LIST -->
@@ -437,7 +450,8 @@ document.getElementById('btnList').onclick=function(){
 document.getElementById('listBack').onclick=function(){ showPage('pg-home'); };
 document.getElementById('learnBack').onclick=function(){ showPage('pg-home'); };
 
-document.getElementById('btnReset').onclick=function(){
+document.getElementById('btnResetHome').onclick=function(){ if(confirm('おぼえたひらがなをリセットする？')){ learnedSet=new Set(); saveLearned(); alert('リセットしたよ'); } };
+document.getElementById('btnReset').onclick=function(){ if(!confirm('おぼえたひらがなをリセットする？')) return;
   learnedSet=new Set();
   saveLearned();
   renderList();
